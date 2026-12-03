@@ -729,7 +729,15 @@
             // Do not show the install control while a user is in the desktop session.
             const isLoggedIn = () => Boolean(desktop?.classList.contains("active"));
             const updateInstallButtonVisibility = () => {
-                installButton.hidden = !installPrompt || isLoggedIn();
+                const shouldShow = Boolean(installPrompt) && !isLoggedIn();
+                installButton.hidden = !shouldShow;
+
+                // Explicitly enforce hidden state in case global button CSS overrides [hidden].
+                if (shouldShow) {
+                    installButton.style.removeProperty("display");
+                } else {
+                    installButton.style.setProperty("display", "none", "important");
+                }
             };
 
             window.addEventListener("beforeinstallprompt", (event) => {
