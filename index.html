@@ -723,16 +723,31 @@
         // replace the separate /uv/ service worker used by the proxy browser.
         (() => {
             const installButton = document.getElementById("pwaInstallButton");
+            const desktop = document.getElementById("desktop");
             let installPrompt = null;
+
+            // Do not show the install control while a user is in the desktop session.
+            const isLoggedIn = () => Boolean(desktop?.classList.contains("active"));
+            const updateInstallButtonVisibility = () => {
+                installButton.hidden = !installPrompt || isLoggedIn();
+            };
 
             window.addEventListener("beforeinstallprompt", (event) => {
                 event.preventDefault();
                 installPrompt = event;
-                installButton.hidden = false;
+                updateInstallButtonVisibility();
             });
 
+            // The desktop's active class is added on login and removed on logout.
+            if (desktop) {
+                new MutationObserver(updateInstallButtonVisibility).observe(desktop, {
+                    attributes: true,
+                    attributeFilter: ["class"]
+                });
+            }
+
             installButton.addEventListener("click", async () => {
-                if (!installPrompt) return;
+                if (!installPrompt || isLoggedIn()) return;
                 installButton.disabled = true;
                 try {
                     await installPrompt.prompt();
@@ -741,14 +756,14 @@
                     console.warn("NautilusOS install prompt was not completed:", error);
                 } finally {
                     installPrompt = null;
-                    installButton.hidden = true;
+                    updateInstallButtonVisibility();
                     installButton.disabled = false;
                 }
             });
 
             window.addEventListener("appinstalled", () => {
                 installPrompt = null;
-                installButton.hidden = true;
+                updateInstallButtonVisibility();
             });
 
             if ("serviceWorker" in navigator) {
