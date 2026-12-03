@@ -5,6 +5,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NautilusOS</title>
+    <meta name="theme-color" content="#0a0f1b">
+    <meta name="description" content="NautilusOS is a customizable web-based desktop environment.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
     <link rel="stylesheet" href="v86/v86-styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +37,10 @@
 </head>
 
 <body>
+    <button id="pwaInstallButton" type="button" hidden aria-label="Install NautilusOS"
+        style="position:fixed;right:1.25rem;bottom:1.25rem;z-index:10001;padding:.8rem 1.1rem;border:1px solid rgba(125,211,192,.55);border-radius:999px;background:#142b35;color:#a8ead8;font:600 .95rem Inter, sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;">
+        <i class="fas fa-download" aria-hidden="true"></i> Install NautilusOS
+    </button>
     <div id="bootloader">
         <div class="boot-logo"><i class="fas fa-fish"></i></div>
         <h1 class="boot-title"><b>NAUTILUS OS</b></h1>
@@ -707,6 +716,50 @@
                 loadBrowserPage(__uv$config.prefix + __uv$config.encodeUrl(url))
             }
         })
+    </script>
+
+    <script>
+        // NautilusOS PWA install support. This worker is root-scoped and does not
+        // replace the separate /uv/ service worker used by the proxy browser.
+        (() => {
+            const installButton = document.getElementById("pwaInstallButton");
+            let installPrompt = null;
+
+            window.addEventListener("beforeinstallprompt", (event) => {
+                event.preventDefault();
+                installPrompt = event;
+                installButton.hidden = false;
+            });
+
+            installButton.addEventListener("click", async () => {
+                if (!installPrompt) return;
+                installButton.disabled = true;
+                try {
+                    await installPrompt.prompt();
+                    await installPrompt.userChoice;
+                } catch (error) {
+                    console.warn("NautilusOS install prompt was not completed:", error);
+                } finally {
+                    installPrompt = null;
+                    installButton.hidden = true;
+                    installButton.disabled = false;
+                }
+            });
+
+            window.addEventListener("appinstalled", () => {
+                installPrompt = null;
+                installButton.hidden = true;
+            });
+
+            if ("serviceWorker" in navigator) {
+                window.addEventListener("load", () => {
+                    const workerUrl = new URL("./pwa-sw.js", document.baseURI);
+                    const appScope = new URL("./", document.baseURI).pathname;
+                    navigator.serviceWorker.register(workerUrl.href, { scope: appScope })
+                        .catch((error) => console.warn("NautilusOS PWA worker registration failed:", error));
+                });
+            }
+        })();
     </script>
 </body>
 

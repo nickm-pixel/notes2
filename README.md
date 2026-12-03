@@ -1,3 +1,5 @@
+> **Modified from NautilusOS — December 2, 2026.** This fork adds installable Progressive Web App support, including a web app manifest, app icons, a dedicated root-scoped service worker, and a Chrome install prompt. Original project: [nautilus-os/NautilusOS](https://github.com/nautilus-os/NautilusOS).
+
 
 ### `DAWG CHECK OUT GUST (https://github.com/nautilus-os/GUST)!! NAUTILUS LABS's FLAGSHIP PROXY! (ITS ALSO UNBLOCKABLE, WHICH NO OTHER PROXY CAN BOAST)`
 ## NautilusOS
