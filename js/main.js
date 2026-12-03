@@ -5446,7 +5446,7 @@ alt="favicon">
                       </h4>
                       <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start;">
                         <div style="flex-shrink: 0;">
-                          <img src="/assets/LFPaymentMonero.png" alt="XMR QR Code" style="width: 100px; height: 100px; border-radius: 8px; background: white; padding: 4px;">
+                          <img src="./Assets/LFPaymentMonero.png" alt="XMR QR Code" style="width: 100px; height: 100px; border-radius: 8px; background: white; padding: 4px;">
                         </div>
                         <div style="flex: 1; min-width: 200px;">
                           <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 0.5rem;">Monero Address:</p>
@@ -5665,7 +5665,7 @@ print(f'Sum: {sum(numbers)}')
         }
         return `
         <div class="browser-container" style="overflow: hidden;">
-                      <iframe src="/app/uv.html" frameborder="0" style="width: 100%; height: 100vh; border-radius: 0px; margin: 0;"></iframe>
+                      <iframe src="./app/uv.html" frameborder="0" style="width: 100%; height: 100vh; border-radius: 0px; margin: 0;"></iframe>
               </div>
       `;
       })(),
@@ -5716,7 +5716,7 @@ print(f'Sum: {sum(numbers)}')
                     <p>Load times may vary</p>
                     </center>
                   </div>
-                  <iframe src="/uv/service/hvtrs8%2F-vqcmdg.fet%2F" frameborder="0" style="width: 100%; height: 100vh; border-radius: 0px; margin: 0;"></iframe>
+                  <iframe src=`${__uv$config.prefix}hvtrs8%2F-vqcmdg.fet%2F` frameborder="0" style="width: 100%; height: 100vh; border-radius: 0px; margin: 0;"></iframe>
               </div>
       `;
       })(),
@@ -5739,7 +5739,7 @@ print(f'Sum: {sum(numbers)}')
         }
         return `
         <div class="browser-container" style="overflow: hidden;">
-                      <iframe src="/app/helios.html" frameborder="0" style="width: 100%; height: 100vh; border-radius: 0px; margin: 0;"></iframe>
+                      <iframe src="./app/helios.html" frameborder="0" style="width: 100%; height: 100vh; border-radius: 0px; margin: 0;"></iframe>
               </div>
       `;
       })(),
@@ -8053,14 +8053,14 @@ function uninstallTheme(themeName) {
 }
 
 const themeDefinitions = {
-  dark: { url: "/style.css" },
-  light: { url: "/themes/light.css" },
-  golden: { url: "/themes/golden.css" },
-  red: { url: "/themes/red.css" },
-  blue: { url: "/themes/blue.css" },
-  purple: { url: "/themes/purple.css" },
-  green: { url: "/themes/green.css" },
-  liquidGlass: { url: "/themes/lg.css" },
+  dark: { url: "./style.css" },
+  light: { url: "./themes/light.css" },
+  golden: { url: "./themes/golden.css" },
+  red: { url: "./themes/red.css" },
+  blue: { url: "./themes/blue.css" },
+  purple: { url: "./themes/purple.css" },
+  green: { url: "./themes/green.css" },
+  liquidGlass: { url: "./themes/lg.css" },
 };
 
 function applyTheme(themeName) {
@@ -8391,7 +8391,7 @@ function handleBrowserLandingInput(event) {
 
 async function transport() {
   if (!await connection.getTransport()) {
-    connection.setTransport("/libcurl/index.mjs", [{ websocket: wispUrl }])
+    connection.setTransport("./libcurl/index.mjs", [{ websocket: wispUrl }])
   }
 }
 
@@ -17330,7 +17330,7 @@ function executeTool_ChangeSetting(params) {
 
       const themeLink = document.getElementById('themeLink');
       if (themeLink) {
-        themeLink.href = value === 'dark' ? '' : `/themes/${value}.css`;
+        themeLink.href = value === 'dark' ? '' : `./themes/${value}.css`;
         localStorage.setItem('nOS_selectedTheme', value);
         return {
           success: true,

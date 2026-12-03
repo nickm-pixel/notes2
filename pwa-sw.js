@@ -1,6 +1,6 @@
 /* NautilusOS PWA service worker.
    Kept separate from /uv/sw.js, which powers the proxy browser. */
-const CACHE_NAME = "nautilus-os-pwa-v2";
+const CACHE_NAME = "nautilus-os-pwa-v3";
 const APP_ROOT = new URL("./", self.registration.scope);
 const SHELL_FILES = [
   "./index.html",

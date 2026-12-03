@@ -2,12 +2,13 @@
 <html lang="en">
 
 <head>
+<base href="../">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>An Ultraviolet Proxy for Next Dev</title>
-    <script src="/uv/uv.bundle.js"></script>
-    <script src="/uv/uv.config.js"></script>
-    <script src="/baremux/index.js"></script>
+    <script src="uv/uv.bundle.js"></script>
+    <script src="uv/uv.config.js"></script>
+    <script src="baremux/index.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,7 +323,7 @@
         // register sw
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/uv/sw.js")
+                navigator.serviceWorker.register(new URL("uv/sw.js", document.baseURI).href)
             })
         }
     </script>
@@ -331,11 +332,11 @@
         let tabFrame
 
         // actual uv handling
-        const connection = new BareMux.BareMuxConnection("/baremux/worker.js")
+        const connection = new BareMux.BareMuxConnection("baremux/worker.js")
         const wispUrl = "wss://construction.services.codd70.ru/socket/" // rhw wisp, super speedy
         const bareUrl = "https://useclassplay.vercel.app/fq/" // old site i have
 
-        connection.setTransport("/libcurl/index.mjs", [{ websocket: wispUrl }])
+        connection.setTransport("libcurl/index.mjs", [{ websocket: wispUrl }])
 
         const tabCont = document.querySelector(".tabs")
 
@@ -489,7 +490,7 @@
         async function go(u) {
 
             if (!await connection.getTransport()) {
-                connection.setTransport("/libcurl/index.mjs", [{ websocket: wispUrl }])
+                connection.setTransport("libcurl/index.mjs", [{ websocket: wispUrl }])
             }
 
             console.log("a")
@@ -499,8 +500,8 @@
             if (!viewframe) return
 
             const ubar = document.getElementById("urlbar")
-            if (ubar) ubar.value = __uv$config.decodeUrl(u.replace("/uv/service/", ""))
-            const favUrl = __uv$config.decodeUrl(u.replace("/uv/service/", ""))
+            if (ubar) ubar.value = __uv$config.decodeUrl(u.replace(__uv$config.prefix, ""))
+            const favUrl = __uv$config.decodeUrl(u.replace(__uv$config.prefix, ""))
             if (favEl) favEl.src = `https://www.google.com/s2/favicons?domain=${favUrl}&sz=256`
 
             try {

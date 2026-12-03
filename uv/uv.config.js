@@ -1,18 +1,19 @@
 (() => {
-    let uvPfx = "/uv/";
-    // check if config is loaded in context of service worker or not
-    let loc = self.location.pathname.includes(uvPfx)
-        ? self.location.pathname.substring(
-              0,
-              self.location.pathname.indexOf(uvPfx),
-          )
-        : self.location.pathname.substring(
-              0,
-              self.location.pathname.lastIndexOf("/"),
-          );
+    const uvPfx = "/uv/";
+    let loc;
+
+    if (typeof document !== "undefined" && document.baseURI) {
+        loc = new URL("./", document.baseURI).pathname.replace(/\\/$/, "");
+    } else {
+        const pathname = self.location.pathname;
+        const uvIndex = pathname.indexOf(uvPfx);
+        loc = uvIndex >= 0
+            ? pathname.substring(0, uvIndex)
+            : pathname.substring(0, pathname.lastIndexOf("/"));
+    }
 
     self.__uv$config = {
-        prefix: uvPfx + "service/",
+        prefix: loc + uvPfx + "service/",
         encodeUrl: Ultraviolet.codec.xor.encode,
         decodeUrl: Ultraviolet.codec.xor.decode,
         handler: loc + uvPfx + "uv.handler.js",
